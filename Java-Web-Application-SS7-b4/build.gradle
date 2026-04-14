@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group 're'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    junitVersion = '5.13.2'
+}
+
+sourceCompatibility = '8'
+targetCompatibility = '8'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    // ================= SPRING MVC =================
+    implementation 'org.springframework:spring-webmvc:5.3.34'
+
+    // ================= THYMELEAF =================
+    implementation 'org.thymeleaf:thymeleaf:3.1.2.RELEASE'
+    implementation 'org.thymeleaf:thymeleaf-spring5:3.1.2.RELEASE'
+
+    // ================= SERVLET =================
+    providedCompile 'jakarta.servlet:jakarta.servlet-api:5.0.0'
+
+    // ================= FILE UPLOAD =================
+    implementation 'commons-fileupload:commons-fileupload:1.5'
+    implementation 'commons-io:commons-io:2.15.1'
+
+    // ================= LOG =================
+    implementation 'ch.qos.logback:logback-classic:1.4.14'
+
+    // ================= TEST =================
+    testImplementation 'junit:junit:4.13.2'
+}
+
+test {
+    useJUnitPlatform()
+}
